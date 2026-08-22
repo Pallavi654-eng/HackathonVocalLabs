@@ -15,7 +15,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/review",
+        "https://paircheck-backend.onrender.com/api/review",
         {
           method: "POST",
           headers: {
@@ -27,7 +27,24 @@ function App() {
         }
       );
 
-      const data = await response.json();
+      const text = await response.text();
+
+console.log("STATUS:", response.status);
+console.log("RESPONSE:", text);
+
+let data;
+
+try {
+  data = JSON.parse(text);
+} catch {
+  throw new Error(
+    `Backend returned non-JSON response: ${text.substring(0, 200)}`
+  );
+}
+
+if (!response.ok) {
+  throw new Error(data.error || "Review failed");
+}
 
       if (!response.ok) {
         throw new Error(data.error || "Review failed");
